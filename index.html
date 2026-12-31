@@ -1,49 +1,92 @@
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <meta
-      name="google-site-verification"
-      content="7TxgL_3_NV9VQFU7NVQQrEE87-Clf0MWZCeCYUzT4PM"
+      name="theme-color"
+      content="#171717"
     />
-
-    <title>Anjola's Jewelry | Timeless Elegance</title>
 
     <meta
       name="description"
-      content="Discover beautiful, elegant jewelry at Anjola's Jewelry. Explore timeless necklaces, rings, bracelets and earrings."
+      content="Veyora Studio creates premium digital experiences and original, developer-ready React website templates."
     />
 
-    <meta name="theme-color" content="#111110" />
-
-    <link rel="icon" type="image/png" href="/logo.webp" />
-
-    <link rel="apple-touch-icon" href="/logo.webp" />
+    <meta
+      name="keywords"
+      content="Veyora Studio, React templates, website templates, premium web design, frontend development"
+    />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Anjola's Jewelry" />
     <meta
       property="og:title"
-      content="Anjola's Jewelry | Timeless Elegance"
+      content="VEYORA STUDIO | Premium Digital Experiences"
     />
     <meta
       property="og:description"
-      content="Discover elegant jewelry designed to make every moment special."
+      content="Designed to stand out. Built to perform. Explore premium website templates by Veyora Studio."
     />
-  </head>
-  <body>
 
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+    <meta
+      name="twitter:title"
+      content="VEYORA STUDIO | Premium Digital Experiences"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore premium, developer-ready website templates by Veyora Studio."
+    />
+
+    <title>VEYORA STUDIO | Premium Digital Experiences</title>
+
+    <script>
+      (() => {
+        try {
+          const saved = JSON.parse(
+            localStorage.getItem("veyora-app") || "{}"
+          );
+
+          const theme = saved?.state?.theme || "system";
+
+          const prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+          ).matches;
+
+          const isDark =
+            theme === "dark" ||
+            (theme === "system" && prefersDark);
+
+          document.documentElement.classList.toggle("dark", isDark);
+        } catch {
+          document.documentElement.classList.toggle(
+            "dark",
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          );
+        }
+      })();
+    </script>
+
+    <script>
+      if (
+        import.meta.env?.DEV &&
+        ["localhost", "127.0.0.1"].includes(window.location.hostname)
+      ) {
+        const script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/eruda";
+        script.onload = () => window.eruda?.init();
+        document.head.appendChild(script);
+      }
+    </script>
+  </head>
+
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <!-- Eruda Mobile Developer Console -->
-<script src="https://cdn.jsdelivr.net/npm/eruda"></script>
-<!-- <script>
-  eruda.init();
-</script> -->
-
-<script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

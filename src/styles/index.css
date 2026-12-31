@@ -1,0 +1,118 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
+
+@import "./variables.css";
+@import "./animations.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  img {
+    @apply block max-w-full;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-border bg-surface shadow-soft;
+  }
+
+  .surface-panel {
+    @apply rounded-xl border border-border bg-surface-secondary;
+  }
+
+  .tech-grid {
+    background-image:
+      linear-gradient(to right, rgb(var(--grid-line) / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--grid-line) / 0.06) 1px, transparent 1px);
+    background-size: 34px 34px;
+  }
+
+  .glass-panel {
+    @apply border border-white/10 bg-surface/80 backdrop-blur-xl;
+  }
+
+  .gold-text {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+  }
+
+  .section-spacing {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-gold;
+  }
+
+  .input-base {
+    @apply h-11 w-full rounded-xl border border-border bg-surface-secondary px-4 text-sm text-foreground outline-none transition-all placeholder:text-muted focus:border-gold focus:ring-2 focus:ring-gold/15;
+  }
+
+  .icon-button {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-muted transition-all hover:border-gold/40 hover:bg-surface-secondary hover:text-gold;
+  }
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+#root {
+  isolation: isolate;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgb(var(--muted) / 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--gold) / 0.7);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
