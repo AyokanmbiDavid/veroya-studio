@@ -1,38 +1,122 @@
-# ZLIT
 
-ZLIT is a React + Vite streetwear storefront and admin dashboard backed by Supabase.
+# Veyora Studio
 
-## Setup
+**Crafting digital experiences.**
+
+Veyora Studio is a premium creative technology brand focused on designing and developing modern, responsive and reusable website templates.
+
+Our goal is to provide developers, freelancers, agencies and businesses with high-quality React website templates featuring thoughtful design, clean code and engaging user experiences.
+
+## Tech Stack
+
+- React 19
+- Vite
+- Tailwind CSS
+- React Router
+- Framer Motion
+- GSAP
+- Lucide React
+- Zustand
+- PlayCanvas
+- Supabase
+
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/AyokanmbiDavid/veroya-studio.git
+```
+
+### 2. Navigate into the project
+
+```bash
+cd veroya-studio
+```
+
+### 3. Install dependencies
 
 ```bash
 npm install
+```
+
+### 4. Start the development server
+
+```bash
 npm run dev
 ```
 
-The Supabase client configuration is in `.env`. The publishable key is intended for browser use; never put a Supabase service-role key in the frontend.
+## Available Scripts
 
-## Database setup
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview production build |
+| `npm run lint` | Run ESLint |
 
-1. In the Supabase SQL Editor, run the original ZLIT database schema that creates the 20 tables, triggers, functions and RLS policies.
-2. Then run `supabase/migrations/20261124_zlit_frontend_integration.sql`.
-3. In Supabase Authentication settings, configure the local and deployed redirect URLs used by password reset.
-4. Create/promote the first administrator account through a trusted SQL Editor session. Do not allow users to choose their own role.
+## Project Structure
 
-The migration creates the public `product-images` Storage bucket, admin-only upload policies, the secure `place_zlit_order` RPC (database-calculated prices), and the admin-only order status RPC that adjusts stock when an order is confirmed or cancelled.
+```text
+src/
+├── assets/
+├── components/
+│   ├── common/
+│   ├── effects/
+│   ├── home/
+│   ├── layout/
+│   └── products/
+├── data/
+├── hooks/
+├── layouts/
+├── pages/
+│   └── Legal/
+├── routes/
+├── services/
+├── store/
+├── styles/
+└── utils/
+```
 
-## Connected features
+## Features
 
-- Supabase authentication and profile lookup
-- Live product and category catalogue
-- Admin product create, edit, delete and image upload
-- Database-backed collections and lookbook
-- Database-backed customer cart and wishlist for signed-in users (guest cart/wishlist are retained locally and migrated on sign-in)
-- Secure order placement, customer order history and admin order status management
-- Inventory adjustments, customers, reviews, coupons, messages, newsletter subscribers, site settings and activity logs
-- Role-protected admin routes and row-level security
+- Premium responsive interface
+- Light, dark and system themes
+- Animated page transitions
+- Interactive navigation and sidebar
+- Product catalogue and product details
+- Curated collections
+- Creative project showcase
+- Journal and article pages
+- Contact page with direct WhatsApp communication
+- FAQ and useful developer tools
+- Reusable React components
+- Lazy-loaded routes
 
-## Notes
+## Design Direction
 
-- The storefront does not collect online payments. Customers and the ZLIT team arrange payment and delivery directly.
-- Orders are priced from database product/variant prices. Stock is checked when an order is placed and deducted when an administrator confirms it.
-- Configure your own production domain in Supabase Auth URL settings before deployment.
+Veyora Studio combines futuristic developer-workspace aesthetics with expressive modern interface design.
+
+The visual identity features:
+
+- Deep charcoal and warm cream surfaces
+- Champagne gold accents
+- Playfair Display typography
+- DM Sans body typography
+- JetBrains Mono technical labels
+- Subtle gradients and motion effects
+
+## Status
+
+The frontend foundation is under development. Product availability, backend integrations and additional platform features may evolve as the project grows.
+
+## Contact
+
+- Email: ayokanmbid@gmail.com
+- GitHub: https://github.com/AyokanmbiDavid
+- LinkedIn: https://www.linkedin.com/in/david-ayokanmbi-3b7633313
+- WhatsApp: https://wa.me/2349024572602
+
+---
+
+**Veyora Studio — Designed to stand out. Built to perform.**
